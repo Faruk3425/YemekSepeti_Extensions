@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "Sipariş PDF İndirici",
+  "version": "1.0",
+  "description": "YemekSepeti ve Trendyol Go'da sipariş tamamlandığında otomatik PDF indirme",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "downloads",
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.yemeksepeti.com/*",
+    "*://*.trendyol.com/*",
+    "*://*.trendyolgo.com/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.yemeksepeti.com/*",
+        "*://*.trendyol.com/*",
+        "*://*.trendyolgo.com/*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Sipariş PDF İndirici"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
